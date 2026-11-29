@@ -12,6 +12,7 @@
     "build": "npm run clean && tsc",
     "start": "node dist/index.js",
     "seed": "tsx src/scripts/seed.ts",
+    "start:proto": "tsx src/scripts/seed.ts && tsx src/index.ts",
 
     "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test": "vitest run",
