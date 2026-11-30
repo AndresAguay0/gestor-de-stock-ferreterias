@@ -6,7 +6,7 @@ import { UserStore } from "./UserStore.js";
 export const USER_ROLES = ["owner", "manager", "employee"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
-export class User extends Model<InferAttributes<User>,InferCreationAttributes<User>> {
+export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
     declare id: CreationOptional<number>;
     declare email: string;
     declare passwordHash: string;
@@ -59,8 +59,18 @@ User.init(
     {
         sequelize,
         tableName: "users",
-        defaultScope: { attributes: { exclude: ["passwordHash"] } },
-        scopes: { withPassword: {} },
+        defaultScope: {
+            attributes: {
+                exclude: ["passwordHash"],
+            },
+        },
+        scopes: {
+            withPassword: {
+                attributes: {
+                    include: ["passwordHash"],
+                },
+            },
+        },
     }
 );
 
