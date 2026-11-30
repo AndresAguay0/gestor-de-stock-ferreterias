@@ -1,5 +1,8 @@
 
-const API_BASE_URL = '/api'
+const rawBaseUrl = import.meta.env.VITE_API_URL?.trim()
+const API_BASE_URL = rawBaseUrl
+  ? `${rawBaseUrl.replace(/\/+$/, '')}/api`
+  : '/api'
 
 export interface ApiErrorResponse {
   msg?: string
